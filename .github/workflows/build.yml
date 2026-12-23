@@ -1,0 +1,73 @@
+name: Build
+
+# Every run builds the plugin against the latest API snapshot. Runs on master also publish the plugin's
+# snapshot. JellyRekt/jvault-api sends api-snapshot after publishing a new snapshot of the API.
+on:
+  pull_request:
+    branches: [master, upstream-next]
+  push:
+    branches: [master]
+  repository_dispatch:
+    types: [api-snapshot]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+
+      - name: Build
+        run: mvn --batch-mode --update-snapshots package
+
+      - name: Find the plugin's jar
+        run: |
+          version=$(mvn --batch-mode --quiet --non-recursive help:evaluate -Dexpression=project.version -DforceStdout)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "JAR=VaultUnlocked/target/VaultUnlocked-$version.jar" >> "$GITHUB_ENV"
+
+      - name: Check that the jar ships the fork's API
+        run: javap -cp "$JAR" net.milkbowl.vault2.economy.Economy | grep withAccountLock
+
+      # The project's poms keep upstream's group id, so that rebases don't conflict, but only com.jellyrekt
+      # can be published. The jar bundles its dependencies, so the published pom lists none. Without a
+      # pomFile, deploy-file would publish the pom inside the jar, whose parent isn't on Maven Central.
+      - name: Write the published pom
+        run: |
+          cat > "$RUNNER_TEMP/pom.xml" <<EOF
+          <project xmlns="http://maven.apache.org/POM/4.0.0">
+            <modelVersion>4.0.0</modelVersion>
+            <groupId>com.jellyrekt.vault</groupId>
+            <artifactId>VaultUnlocked</artifactId>
+            <version>$VERSION</version>
+          </project>
+          EOF
+
+      - name: Publish the snapshot to Maven Central
+        if: github.ref == 'refs/heads/master'
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+        run: >
+          mvn --batch-mode --non-recursive deploy:deploy-file
+          -DrepositoryId=central
+          -Durl=https://central.sonatype.com/repository/maven-snapshots/
+          -DpomFile="$RUNNER_TEMP/pom.xml"
+          -Dfile="$JAR"
