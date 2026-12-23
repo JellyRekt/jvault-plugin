@@ -64,14 +64,6 @@ public class Vault extends JavaPlugin {
     private String currentVersionTitle = "";
     private ScheduledExecutorService asyncTaskTimer;
     private static Vault instance;
-    private final FastStatsContext fastStats = FastStatsBukkit.builder(this)
-            .token("52b0541b7a48894156360f1d7a83e461")
-            .metrics(factory -> {
-                for(final Metric<?> metric : customMetrics()) {
-                    factory.addMetric(metric);
-                }
-                return factory.create();
-            }).build();
 
     @Override
     public void onDisable() {
@@ -97,10 +89,6 @@ public class Vault extends JavaPlugin {
         getCommand("vault-info").setExecutor(this);
         getCommand("vault-convert").setExecutor(this);
         getServer().getPluginManager().registerEvents(new VaultListener(), this);
-
-        // Load up the Plugin metrics
-        final Metrics metrics = new Metrics(this, 22252);
-        findCustomData(metrics);
 
         if(Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
 
