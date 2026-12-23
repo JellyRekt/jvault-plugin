@@ -81,10 +81,6 @@ public class Vault extends JavaPlugin {
         getCommand("vault-convert").setExecutor(this);
         getServer().getPluginManager().registerEvents(new VaultListener(), this);
 
-        // Load up the Plugin metrics
-        final Metrics metrics = new Metrics(this, 22252);
-        findCustomData(metrics);
-
         if(Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
 
             new EconomyPlaceholders().register();
