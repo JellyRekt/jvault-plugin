@@ -11,7 +11,7 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<bukkitVersion>1.10-R0.1-SNAPSHOT</bukkitVersion>
 		<mainClass>${project.groupId}.${project.artifactId}</mainClass>
-		<api.version>2.21</api.version>
+		<api.version>2.22-SNAPSHOT</api.version>
 	</properties>
 
 	<!-- Project information -->
@@ -88,6 +88,16 @@
 			<name>FastStats</name>
 			<url>https://repo.faststats.dev/releases</url>
 		</repository>
+		<repository>
+			<id>central-snapshots</id>
+			<url>https://central.sonatype.com/repository/maven-snapshots/</url>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+		</repository>
 	</repositories>
 
 	<dependencies>
@@ -97,7 +107,7 @@
 			<version>${bukkitVersion}</version>
 		</dependency>
 		<dependency>
-			<groupId>net.milkbowl.vault</groupId>
+			<groupId>com.jellyrekt.vault</groupId>
 			<artifactId>VaultUnlockedAPI</artifactId>
 			<version>${api.version}</version>
 			<scope>compile</scope>
