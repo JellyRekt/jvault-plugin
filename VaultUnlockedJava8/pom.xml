@@ -51,7 +51,7 @@
                     <createDependencyReducedPom>false</createDependencyReducedPom>
                     <artifactSet>
                         <includes>
-                            <include>net.milkbowl.vault:VaultUnlockedAPI</include>
+                            <include>com.jellyrekt.vault:VaultUnlockedAPI</include>
                             <include>net.milkbowl.vault:VaultCore</include>
                             <include>org.bstats</include>
                             <include>dev.faststats.metrics:*</include>
