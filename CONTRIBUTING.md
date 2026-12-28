@@ -60,7 +60,7 @@ matching upstream API, so this repository's rebase and
   fork's API.
 - Build with JDK 17: `mvn --update-snapshots package`.
 
-## Licence
+## License
 
 Contributions are made under the GNU Lesser General Public License, version 3 or later, the licence
 VaultUnlocked is distributed under. Upstream's copyright notices stay unchanged; do not add or alter
