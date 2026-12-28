@@ -62,6 +62,6 @@ matching upstream API, so this repository's rebase and
 
 ## License
 
-Contributions are made under the GNU Lesser General Public License, version 3 or later, the licence
-VaultUnlocked is distributed under. Upstream's copyright notices stay unchanged; do not add or alter
+Contributions are made under the GNU Lesser General Public License, version 3 or later, the license
+under which VaultUnlocked is distributed. Upstream's copyright notices stay unchanged; do not add or alter
 file headers.

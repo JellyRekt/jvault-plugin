@@ -32,7 +32,7 @@ The downstream commits are deliberately few, so that rebases onto upstream relea
   appear in upstream's metrics.
 - **It builds and publishes itself.** Upstream has no workflows here, so the fork adds one.
 
-Upstream's licence (LGPL-3.0-or-later) and copyright notices are unchanged, and no file is touched
+Upstream's license (LGPL-3.0-or-later) and copyright notices are unchanged, and no file is touched
 for taste.
 
 ## Compatibility
@@ -111,7 +111,7 @@ own
 [#9](https://github.com/JellyRekt/jvault-plugin/issues/9)). Neither is settled, so nothing in this
 repository states one.
 
-## Licence
+## License
 
 VaultUnlocked is free software under the GNU Lesser General Public License, version 3 or later, and
 so is this fork. Upstream's copyright notices are kept unchanged; see
