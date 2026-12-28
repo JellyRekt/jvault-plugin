@@ -1,3 +1,10 @@
+> **This is a fork.** This repository is a downstream distribution of
+> [VaultUnlocked](https://github.com/TheNewEconomy/VaultUnlocked), shipping the API from
+> [JellyRekt/jvault-api](https://github.com/JellyRekt/jvault-api) so that account isolation can be
+> demonstrated while it is proposed upstream. See [FORK.md](FORK.md) for what it changes, the
+> compatibility table and how to install a build, and [CONTRIBUTING.md](CONTRIBUTING.md) for the
+> fork model. Everything below is upstream's README.
+
 # VaultUnlocked - Abstraction Library for Bukkit - [![Build Status](https://ci.codemc.io/job/creatorfromhell/job/VaultUnlocked/badge/icon)](https://ci.codemc.io/job/creatorfromhell/job/VaultUnlocked/)
 
 ## For Developers:
